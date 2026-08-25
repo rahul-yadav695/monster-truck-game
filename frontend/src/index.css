@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    /* No pull-to-refresh, no rubber banding, no double-tap zoom. */
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    overflow: hidden;
+    position: fixed;
+    inset: 0;
+    background: #0a0f1f;
+    color: #f4f7ff;
+    font-family: 'Baloo 2', Nunito, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  canvas {
+    display: block;
+    touch-action: none;
+    outline: none;
+  }
+
+  button {
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Bungee', 'Arial Black', Impact, sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  /* Chunky arcade button */
+  .btn-arcade {
+    @apply relative inline-flex select-none items-center justify-center gap-2 rounded-2xl px-6 py-3
+           font-display text-base uppercase tracking-wide text-white
+           transition-transform duration-100 active:translate-y-[3px];
+    box-shadow:
+      0 5px 0 0 rgba(0, 0, 0, 0.35),
+      0 10px 22px -8px rgba(0, 0, 0, 0.6);
+  }
+  .btn-arcade:active {
+    box-shadow:
+      0 2px 0 0 rgba(0, 0, 0, 0.35),
+      0 6px 14px -8px rgba(0, 0, 0, 0.6);
+  }
+  .btn-arcade:disabled {
+    @apply cursor-not-allowed opacity-45;
+    transform: none;
+  }
+
+  .panel {
+    @apply rounded-3xl border border-white/10 bg-night-800/85 backdrop-blur-xl;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+      0 24px 60px -20px rgba(0, 0, 0, 0.85);
+  }
+
+  .hud-chip {
+    @apply flex items-center gap-2 rounded-2xl border border-white/15 bg-black/40 px-3 py-1.5
+           font-display text-sm tracking-wide backdrop-blur-md;
+  }
+
+  .text-outline {
+    text-shadow:
+      0 2px 0 rgba(0, 0, 0, 0.55),
+      0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  .safe-area {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+}
+
+@layer utilities {
+  .no-touch-scroll {
+    touch-action: none;
+  }
+  .bg-arcade-radial {
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(89, 210, 255, 0.25), transparent 60%),
+      radial-gradient(900px 500px at 15% 110%, rgba(255, 138, 30, 0.22), transparent 60%),
+      linear-gradient(180deg, #101a34 0%, #0a0f1f 100%);
+  }
+  .bg-stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+  }
+}
